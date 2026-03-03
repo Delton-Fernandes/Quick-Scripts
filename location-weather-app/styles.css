@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light dark;
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --accent: #38bdf8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top, #1e3a8a, var(--bg) 60%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 1.25rem;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.search-form input {
+  flex: 1;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  font-size: 1rem;
+  background: #0f172a;
+  color: var(--text);
+}
+
+.search-form button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: #082f49;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search-form button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.status {
+  min-height: 1.5rem;
+  margin-top: 0.9rem;
+  color: #bae6fd;
+}
+
+.weather-card {
+  margin-top: 1rem;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--card) 90%, black 10%);
+}
+
+.hidden {
+  display: none;
+}
+
+.current-summary {
+  color: #e2e8f0;
+  margin-top: 0.25rem;
+}
+
+.current-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.value {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+h3 {
+  margin-top: 1rem;
+}
+
+.forecast-list {
+  list-style: none;
+  margin-top: 0.6rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.forecast-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  .search-form {
+    flex-direction: column;
+  }
+
+  .current-grid {
+    grid-template-columns: 1fr;
+  }
+}
